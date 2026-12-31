@@ -19,7 +19,7 @@ Das passiert beim Öffnen der App, kurz nach Änderungen und zweimal am Tag, jew
 `tools/sync_test_server.py`, nur zum Testen: ohne HTTPS, Daten nur im Arbeitsspeicher.
 
 Alles geht über HTTPS, die Inhalte sind JSON in UTF-8. Jede Anfrage enthält `Authorization: Bearer <Zugangsschlüssel>`,
-ausgenommen `/health` und die leere Gästeseite `/gast`.
+ausgenommen `/health` und die Seiten `/gast` und `/einladung`. Bei `/v1/join` steht dort der Code der Einladung.
 
 # Der Abgleich
 
@@ -65,6 +65,7 @@ Diese Angaben sind freiwillig. Fehlen sie, bietet die App die Funktion nicht an:
 
 - `bgg`: `true`, wenn der Server BoardGameGeek für die Handys abfragt
 - `gameupc`: `true`, wenn der Server Barcodes bei GameUPC nachschlägt
+- `invites`: `true`, wenn der Server Einladungen kennt
 - `update`: nur noch für App-Versionen bis 0.4.9, neuere fragen GitHub; neueste App-Version, `{"versionCode": 3, "versionName": "0.3.0", "size": 8311158, "sha256": "…", "news": […]}`;
   `news` ist freiwillig und stammt aus `assets/neuigkeiten.json` in der APK
 
@@ -138,12 +139,26 @@ Alle mit demselben Schlüssel wie der Abgleich, `GET`, wenn nichts anderes dabei
 | `/v1/guests` | Links für Freunde: `{"guests": [{"name", "expires"}]}`, Zeit in Sekunden |
 | `POST /v1/guests/add?name=…&days=<1 bis 366>` | neuer Link: `{"key", "expires"}`, `409` wenn es den Namen gibt; die Adresse ist `/gast#<key>` |
 | `POST /v1/guests/remove?name=…` | sperrt den Link |
+| `POST /v1/invites/add?name=…` | Einladung für ein Handy: `{"key", "expires"}`, `409` wenn es ein Handy mit dem Namen gibt |
+| `POST /v1/invites/remove?name=…` | zieht die Einladung zurück |
 | `/v1/update?version=<versionCode>` | die APK, nur noch für App-Versionen bis 0.4.9 |
 
 `429` heißt gerade zu viele Abfragen, `502` der Dienst antwortet nicht, `503` kein Token oder Schlüssel eingetragen,
-`507` zu viele Links für Freunde.
+`507` zu viele Links für Freunde oder zu viele Handys und Einladungen (zusammen höchstens 50).
 Der Server speichert Spieldetails 30 Tage und Suchen 7 Tage, damit BGG selten gefragt wird.
 GameUPC fragt er höchstens 25-mal je Minute und speichert davon nichts.
+
+## Einladungen
+
+Ein Zugangsschlüssel soll nie verschickt werden. Deshalb enthält der Link `/einladung#<key>` nur einen Code, der
+24 Stunden und einmal gilt. Das neue Handy schickt ihn als `Authorization: Bearer <Code>` an `POST /v1/join` und bekommt
+seinen eigenen Schlüssel: `{"key": "…"}`. Prüfen, entwerten und Schlüssel anlegen gehören in **eine** Transaktion, sonst
+können zwei Handys dieselbe Einladung benutzen.
+
+- `410`: Einladung unbekannt, abgelaufen oder schon benutzt; zählt wie ein falscher Schlüssel, danach `429`
+- Vom Code nur den Hash speichern. Eine neue Einladung mit demselben Namen ersetzt die alte.
+- Wird ein Handy gesperrt oder eine Sicherung zurückgespielt, enden alle offenen Einladungen.
+- `/einladung` erklärt im Browser nur die Schritte. Der Code hinter dem `#` erreicht den Server dabei nicht.
 
 ## Gästeseite
 

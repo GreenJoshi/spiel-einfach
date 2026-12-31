@@ -11,6 +11,7 @@ File = namedtuple("File", "data kind")
 
 FOLDER = Path(__file__).parent / "guest"
 PAGE = {"/gast": ("index.html", "text/html; charset=utf-8"),
+        "/einladung": ("invite.html", "text/html; charset=utf-8"),
         "/gast/guest.css": ("guest.css", "text/css; charset=utf-8"),
         "/gast/guest.js": ("guest.js", "text/javascript; charset=utf-8"),
         "/gast/powered_by_bgg.png": ("powered_by_bgg.png", "image/png")}

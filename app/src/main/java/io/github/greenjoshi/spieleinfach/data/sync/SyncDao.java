@@ -106,6 +106,12 @@ public interface SyncDao {
     @Query("SELECT EXISTS (SELECT 1 FROM labels WHERE id = :id OR kind = :kind AND name = :name)")
     boolean labelExists(String id, Label.Kind kind, String name);
 
+    /** Hat ein anderes Handy doppelte Spiele zusammengelegt, geht der Stern auf das verbliebene über. */
+    @Query("INSERT OR IGNORE INTO favorites (gameId) SELECT other.id FROM games gone JOIN favorites ON gameId = gone.id "
+            + "JOIN games other ON other.id != gone.id AND other.givenAwayAt IS NULL "
+            + "AND (other.ean = gone.ean OR other.bggId = gone.bggId) WHERE gone.id = :id")
+    void passOnFavorite(String id);
+
     @Query("DELETE FROM games WHERE id = :id")
     void deleteGame(String id);
 

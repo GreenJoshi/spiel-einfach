@@ -18,20 +18,24 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
+import java.util.List;
+
 import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
 import io.github.greenjoshi.spieleinfach.R;
+import io.github.greenjoshi.spieleinfach.data.repository.DuplicateRepository;
 import io.github.greenjoshi.spieleinfach.data.repository.LoanRepository;
 import io.github.greenjoshi.spieleinfach.data.update.UpdateRepository;
-import io.github.greenjoshi.spieleinfach.data.update.AppUpdate;
 import io.github.greenjoshi.spieleinfach.data.sync.SyncScheduler;
 import io.github.greenjoshi.spieleinfach.databinding.ActivityMainBinding;
+import io.github.greenjoshi.spieleinfach.domain.Game;
 
 @AndroidEntryPoint
 public class MainActivity extends AppCompatActivity {
     @Inject LoanRepository loans;
     @Inject UpdateRepository updates;
+    @Inject DuplicateRepository duplicates;
     @Inject SyncScheduler sync;
     private boolean topLevel = true;
     private boolean keyboardVisible;
@@ -81,9 +85,18 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
         });
-        binding.updateShow.setOnClickListener(v -> navController.navigate(R.id.settingsFragment));
-        binding.updateClose.setOnClickListener(v -> updates.closeNotice());
+        binding.noticeShow.setOnClickListener(v -> navController.navigate(
+                hasUpdateNotice() ? R.id.settingsFragment : R.id.duplicatesFragment));
+        binding.noticeClose.setOnClickListener(v -> {
+            if (hasUpdateNotice()) {
+                updates.closeNotice();
+            } else {
+                duplicates.closeNotice();
+            }
+        });
         updates.isNoticeClosed().observe(this, closed -> updateNotice(binding));
+        duplicates.isNoticeClosed().observe(this, closed -> updateNotice(binding));
+        duplicates.getDuplicates().observe(this, groups -> updateNotice(binding));
         updates.getAvailable().observe(this, update -> {
             updateNotice(binding);
             if (update == null) {
@@ -92,14 +105,21 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    /** Bleibt auf den Hauptseiten stehen, bis er geschlossen wird oder die neue Version installiert ist. */
+    private boolean hasUpdateNotice() {
+        return updates.getAvailable().getValue() != null && !updates.isNoticeClosed().getValue();
+    }
+
+    /** Bleibt auf den Hauptseiten stehen, bis er geschlossen oder erledigt ist. Eine neue Version geht vor. */
     private void updateNotice(ActivityMainBinding binding) {
-        AppUpdate update = updates.getAvailable().getValue();
-        boolean visible = topLevel && update != null && !updates.isNoticeClosed().getValue();
-        binding.updateNotice.setVisibility(visible ? View.VISIBLE : View.GONE);
-        if (visible) {
-            binding.updateText.setText(getString(R.string.update_available, update.versionName()));
+        List<List<Game>> groups = duplicates.getDuplicates().getValue();
+        String text = null;
+        if (hasUpdateNotice()) {
+            text = getString(R.string.update_available, updates.getAvailable().getValue().versionName());
+        } else if (groups != null && !groups.isEmpty() && !duplicates.isNoticeClosed().getValue()) {
+            text = getResources().getQuantityString(R.plurals.duplicates_notice, groups.size(), groups.size());
         }
+        binding.noticeText.setText(text);
+        binding.notice.setVisibility(topLevel && text != null ? View.VISIBLE : View.GONE);
     }
 
     @Override

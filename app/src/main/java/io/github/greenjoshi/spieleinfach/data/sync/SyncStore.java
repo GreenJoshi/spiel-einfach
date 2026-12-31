@@ -132,10 +132,11 @@ public class SyncStore {
             Map<String, SyncRecord> known = new HashMap<>();
             dao.records().forEach(record -> known.put(record.key(), record));
 
-            // Erst Löschungen, damit ein frei gewordener Name gleich wieder benutzt werden kann.
+            // Erst Löschungen, damit ein frei gewordener Name gleich wieder benutzt werden kann. Nur Spiele zuletzt,
+            // damit der Stern eines zusammengelegten Spiels auf das verbliebene übergehen kann.
             List<SyncRecord> ordered = new ArrayList<>(received);
             ordered.sort(Comparator.comparing((SyncRecord record) -> record.type)
-                    .thenComparing(record -> record.data != null));
+                    .thenComparing(record -> (record.data != null) != (record.type == SyncRecord.Type.game)));
             Map<String, String> replacedLabels = new HashMap<>();
             List<String> returned = new ArrayList<>();
             for (SyncRecord record : ordered) {
@@ -164,7 +165,10 @@ public class SyncStore {
 
     private void delete(SyncRecord record) {
         switch (record.type) {
-            case game -> dao.deleteGame(record.id);
+            case game -> {
+                dao.passOnFavorite(record.id);
+                dao.deleteGame(record.id);
+            }
             case label -> dao.deleteLabel(record.id);
             case gameLabel -> dao.deleteLink(record.id);
             case loan -> dao.deleteLoan(record.id);

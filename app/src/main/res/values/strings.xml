@@ -298,4 +298,31 @@
     <string name="close">Schließen</string>
     <string name="update_check">Nach Updates suchen</string>
     <string name="update_none">Du hast die neueste Version.</string>
+    <string name="duplicates">Doppelte Spiele</string>
+    <string name="duplicates_empty">Kein Spiel steht doppelt in der Sammlung.</string>
+    <string name="duplicates_times">Steht %1$d× in der Sammlung</string>
+    <string name="duplicates_question">Ist das dasselbe Spiel?</string>
+    <string name="duplicates_entry">%1$s, erfasst am %2$s</string>
+    <string name="duplicates_message">Beim Zusammenlegen bleibt ein Eintrag. Notizen, Tags, Listen, Verleih und gespielte Runden kommen zusammen. Das gilt auf allen Handys und lässt sich nicht rückgängig machen.</string>
+    <string name="duplicates_keep">Haben wir mehrfach</string>
+    <string name="duplicates_merge">Zusammenlegen</string>
+    <string name="duplicates_merged">Zusammengelegt.</string>
+    <string name="duplicates_lent">Mehrere davon sind verliehen. Trage zuerst eine Rückgabe ein.</string>
+    <plurals name="duplicates_notice">
+        <item quantity="one">%1$d Spiel steht doppelt</item>
+        <item quantity="other">%1$d Spiele stehen doppelt</item>
+    </plurals>
+    <string name="invite">Jemanden einladen</string>
+    <string name="invite_name">Name, z. B. Handy Ben</string>
+    <string name="invite_code">QR-Code mit der Einladung</string>
+    <string name="invite_hint">Mit dem neuen Handy in der App scannen oder teilen.\nGilt für ein Handy bis %1$s.\n\nWer beitritt, sieht und ändert alles, auch Notizen und Namen.</string>
+    <string name="invite_text">Komm in unsere Spielesammlung! So geht es: %1$s</string>
+    <string name="withdraw">Zurückziehen</string>
+    <string name="scan_invite">Einladung scannen</string>
+    <string name="paste_invite">Einladung einfügen</string>
+    <string name="connect_by_hand">Oder von Hand</string>
+    <string name="invite_unknown">Keine Einladung gefunden. Kopiere zuerst den ganzen Link aus der Nachricht oder scanne den QR-Code.</string>
+    <string name="invite_no_scanner">Der Scanner ist gerade nicht verfügbar. Lass dir den Link schicken und füge ihn ein.</string>
+    <string name="join_question">Gemeinsame Bibliothek nutzen?</string>
+    <string name="join_message">Dieses Handy verbindet sich mit %1$s. Deine Spiele, Notizen und Namen kommen zum gemeinsamen Bestand dazu, und alle dort können sie sehen und ändern.\n\nNimm nur Einladungen an, die du erwartest.</string>
 </resources>

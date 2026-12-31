@@ -41,6 +41,8 @@ MAX_TIME = 4_102_444_800_000  # 1.1.2100
 MAX_WRONG_KEYS = 10
 MAX_CLIENTS = 10_000  # Mehr Absender merkt sich der Server nicht, sonst füllen viele falsche Anfragen den Speicher
 MAX_GUEST_DAYS = 366
+MAX_KEYS = 50  # Handys und offene Einladungen zusammen
+INVITE_SECONDS = 24 * 60 * 60
 WRONG_KEY_WINDOW = 600  # Sekunden
 BGG = Bgg(DATA)
 GAMEUPC = GameUpc(DATA)
@@ -48,7 +50,7 @@ UPDATES = Updates(DATA)
 STATUS = {200: "OK", 400: "Bad Request", 401: "Unauthorized", 404: "Not Found", 405: "Method Not Allowed",
           413: "Content Too Large", 429: "Too Many Requests", 500: "Internal Server Error",
           502: "Bad Gateway", 503: "Service Unavailable",
-          409: "Conflict", 507: "Insufficient Storage"}
+          409: "Conflict", 410: "Gone", 507: "Insufficient Storage"}
 
 
 class BadRequest(Exception):
@@ -84,6 +86,8 @@ def set_up():
             db.execute("CREATE TABLE IF NOT EXISTS state (library TEXT NOT NULL, revision INTEGER NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS keys (name TEXT PRIMARY KEY, hash TEXT NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS guests (name TEXT PRIMARY KEY, hash TEXT NOT NULL, "
+                       "expires INTEGER NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS invites (name TEXT PRIMARY KEY, hash TEXT NOT NULL, "
                        "expires INTEGER NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS records (type TEXT NOT NULL, id TEXT NOT NULL, "
                        "updated_at INTEGER NOT NULL, data TEXT, revision INTEGER NOT NULL, PRIMARY KEY (type, id))")
@@ -154,7 +158,7 @@ def sync(since, rows):
 
 def offers():
     """Was der Server außer dem Abgleich kann; die App fragt nur danach, was hier steht."""
-    offered = {"bgg": bool(BGG.token()), "gameupc": bool(GAMEUPC.key())}
+    offered = {"bgg": bool(BGG.token()), "gameupc": bool(GAMEUPC.key()), "invites": True}
     latest = UPDATES.latest()
     if latest:
         offered["update"] = latest
@@ -218,12 +222,15 @@ def handle(environ):
         return 200, {}
     if path in guest.PAGE:  # Die leere Seite; Spiele zeigt sie erst mit dem Schlüssel aus dem Link.
         return (200, guest.page(path)) if method == "GET" else (405, {})
+    if path == "/v1/join":  # Hier zählt die Einladung, einen Schlüssel hat das neue Handy noch nicht.
+        return handle_join(environ) if method == "POST" else (405, {})
     routes = {"/v1/sync": ("POST", handle_sync), "/v1/bgg/thing": ("GET", handle_thing),
               "/v1/bgg/search": ("GET", handle_search), "/v1/update": ("GET", handle_update),
               "/v1/gameupc/find": ("GET", handle_barcode), "/v1/gameupc/confirm": ("POST", handle_confirm),
               "/v1/gameupc/warmup": ("GET", handle_warm_up),
               "/v1/guests": ("GET", handle_guests), "/v1/guests/add": ("POST", handle_add_guest),
               "/v1/guests/remove": ("POST", handle_remove_guest),
+              "/v1/invites/add": ("POST", handle_add_invite), "/v1/invites/remove": ("POST", handle_remove_invite),
               "/v1/guest/games": ("GET", handle_guest_games), "/v1/guest/photo": ("GET", handle_guest_photo)}
     if path not in routes:
         return 404, {}
@@ -302,7 +309,7 @@ def handle_guests(environ):
         return 200, {"guests": [{"name": name, "expires": expires} for name, expires in rows]}
 
 
-def guest_name(environ):
+def given_name(environ):
     name = parameter(environ, "name").strip()
     if not name or not name.isprintable():
         raise BadRequest
@@ -310,7 +317,7 @@ def guest_name(environ):
 
 
 def handle_add_guest(environ):
-    name, days = guest_name(environ), int(number(environ, "days"))
+    name, days = given_name(environ), int(number(environ, "days"))
     if len(name) > MAX_GUEST_NAME or days > MAX_GUEST_DAYS:
         raise BadRequest
     try:
@@ -321,8 +328,36 @@ def handle_add_guest(environ):
 
 
 def handle_remove_guest(environ):
-    delete_guest(guest_name(environ))
+    delete_guest(given_name(environ))
     return 200, {}
+
+
+def handle_add_invite(environ):
+    name = given_name(environ)
+    if len(name) > MAX_GUEST_NAME:
+        raise BadRequest
+    try:
+        code, expires = create_invite(name)
+    except NameTaken:
+        return 409, {}
+    return 200, {"key": code, "expires": expires}
+
+
+def handle_remove_invite(environ):
+    with database() as db:
+        db.execute("DELETE FROM invites WHERE name = ?", (given_name(environ),))
+    return 200, {}
+
+
+def handle_join(environ):
+    header = environ.get("HTTP_AUTHORIZATION", "")
+    try:
+        key = accept_invite(header.removeprefix("Bearer ")) if header.startswith("Bearer ") else None
+    except NameTaken:
+        return 409, {}
+    if key is None:
+        return (429 if too_many_wrong_keys(sender(environ)) else 410), {}
+    return 200, {"key": key}
 
 
 def handle_guest_games(environ):
@@ -384,12 +419,44 @@ def list_keys():
 def remove_key(name):
     with database() as db:
         removed = db.execute("DELETE FROM keys WHERE name = ?", (name,)).rowcount
-    print(f"{name} ist gesperrt. Seht mit list-guests nach, ob das Handy Links für Freunde angelegt hat."
+        db.execute("DELETE FROM invites")  # Das Handy könnte noch jemanden eingeladen haben.
+    print(f"{name} ist gesperrt, offene Einladungen auch. Seht mit list-keys und list-guests nach, ob das Handy "
+          "andere Handys eingeladen oder Links für Freunde angelegt hat."
           if removed else f"{name} gibt es nicht.")
 
 
 class NameTaken(Exception):
     pass
+
+
+def create_invite(name):
+    """Liefert den Code und das Ende; gespeichert wird nur der Hash. Eine neue Einladung ersetzt die alte."""
+    now = int(time.time())
+    code, expires = secrets.token_urlsafe(24), now + INVITE_SECONDS
+    with database() as db, transaction(db):
+        db.execute("DELETE FROM invites WHERE name = ? OR expires <= ?", (name, now))
+        if db.execute("SELECT 1 FROM keys WHERE name = ?", (name,)).fetchone():
+            raise NameTaken
+        if db.execute("SELECT (SELECT count(*) FROM keys) + (SELECT count(*) FROM invites)").fetchone()[0] >= MAX_KEYS:
+            raise Unavailable(507)
+        db.execute("INSERT INTO invites VALUES (?, ?, ?)", (name, hash_key(code), expires))
+    return code, expires
+
+
+def accept_invite(code):
+    """Tauscht eine Einladung gegen einen eigenen Schlüssel; sie gilt nur einmal. None, wenn sie ungültig ist."""
+    given, key = hash_key(code), secrets.token_hex(32)
+    with database() as db, transaction(db):
+        invites = db.execute("SELECT name, hash FROM invites WHERE expires > ?", (int(time.time()),)).fetchall()
+        names = [name for name, stored in invites if hmac.compare_digest(given, stored)]
+        if not names:
+            return None
+        db.execute("DELETE FROM invites WHERE name = ?", (names[0],))
+        try:
+            db.execute("INSERT INTO keys VALUES (?, ?)", (names[0], hash_key(key)))
+        except sqlite3.IntegrityError as error:
+            raise NameTaken from error
+    return key
 
 
 def create_guest(name, days):
@@ -477,6 +544,8 @@ def restore(name):
     except sqlite3.DatabaseError:
         sys.exit("Das ist keine unbeschädigte Sicherung.")
     set_up()  # Älteren Sicherungen fehlen neuere Tabellen.
+    with database() as db:
+        db.execute("DELETE FROM invites")  # Sonst gälte eine schon benutzte wieder.
     print(f"Wiederhergestellt: {name}")
 
 

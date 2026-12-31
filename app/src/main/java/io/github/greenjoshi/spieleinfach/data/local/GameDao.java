@@ -63,6 +63,25 @@ public interface GameDao {
     @Query("SELECT * FROM games WHERE bggId = :bggId ORDER BY givenAwayAt IS NOT NULL LIMIT 1")
     Game findByBggId(int bggId);
 
+    @Query("SELECT COUNT(*) FROM loans WHERE gameId IN (:gameIds)")
+    int countLent(List<String> gameIds);
+
+    /** Tags und Listen kommen dazu; ein Fach nur, wenn das Spiel noch in keinem steht. */
+    @Query("INSERT OR IGNORE INTO game_labels (gameId, labelId) SELECT :to, labelId FROM game_labels "
+            + "JOIN labels ON labels.id = labelId WHERE gameId = :from AND (kind != 'SHELF' OR NOT EXISTS ("
+            + "SELECT 1 FROM game_labels own JOIN labels shelf ON shelf.id = own.labelId "
+            + "WHERE own.gameId = :to AND shelf.kind = 'SHELF'))")
+    void copyLabels(String from, String to);
+
+    @Query("INSERT OR IGNORE INTO favorites (gameId) SELECT :to FROM favorites WHERE gameId = :from")
+    void copyFavorite(String from, String to);
+
+    @Query("UPDATE plays SET gameId = :to WHERE gameId = :from")
+    void movePlays(String from, String to);
+
+    @Query("UPDATE loans SET gameId = :to WHERE gameId = :from")
+    void moveLoan(String from, String to);
+
     @Query("UPDATE games SET categories = :categories WHERE id = :id")
     void setCategories(String id, String categories);
 

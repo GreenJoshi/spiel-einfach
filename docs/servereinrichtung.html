@@ -119,9 +119,9 @@ docker compose up -d --build sync</pre></div>
 <pre>curl https://spiele.example.org/health</pre>
 <p>Es muss <code>{}</code> erscheinen, ohne Zertifikatsfehler. Sonst hilft <code>docker compose logs --tail 50</code>.</p>
 
-<h2>6. Für jedes Handy einen Schlüssel anlegen</h2>
+<h2>6. Einen Schlüssel für das erste Handy anlegen</h2>
 <pre>docker compose exec sync python server.py add-key "Handy Anna"</pre>
-<p>Der Schlüssel wird nur einmal angezeigt. Bringt ihn sicher aufs Handy, am besten über einen Passwortmanager. Wer ihn hat, kann die ganze Bibliothek lesen und ändern.</p>
+<p>Der Schlüssel wird nur einmal angezeigt. Bringt ihn sicher aufs Handy, am besten über einen Passwortmanager. Wer ihn hat, kann die ganze Bibliothek lesen und ändern. Alle weiteren Handys ladet ihr in Schritt 8 mit der App ein.</p>
 
 <h2>7. BoardGameGeek und GameUPC eintragen (freiwillig)</h2>
 <p>Ohne diesen Schritt funktioniert der Abgleich genauso, nur das Nachschlagen über den Server fehlt.</p>
@@ -130,7 +130,8 @@ docker compose exec sync python server.py set-gameupc-key</pre>
 <p>Jeweils den Token oder Schlüssel einfügen und Enter drücken, die Eingabe bleibt unsichtbar. Beides bleibt auf dem Server, die Handys bekommen es nie zu sehen. Auf den Handys muss danach niemand etwas eintragen. Haltet euch an die Bedingungen der beiden Dienste, die Zugänge laufen auf euren Namen.</p>
 
 <h2>8. Handys verbinden</h2>
-<p>In der App: Zahnrad → <b>Gemeinsame Bibliothek</b> → Serveradresse <code>spiele.example.org</code> und Schlüssel eintragen → <b>Verbinden</b>. Speichert vorher unter Zahnrad → <b>Sicherung speichern</b> eine Sicherung. Beginnt mit dem Handy, auf dem die meisten Spiele sind, und verbindet die anderen erst, wenn dort „Zuletzt abgeglichen“ steht.</p>
+<p><b>Das erste Handy,</b> am besten das mit den meisten Spielen: Zahnrad → <b>Gemeinsame Bibliothek</b> → Serveradresse <code>spiele.example.org</code> und Schlüssel eintragen → <b>Verbinden</b>. Speichert vorher unter Zahnrad → <b>Sicherung speichern</b> eine Sicherung.</p>
+<p><b>Alle weiteren,</b> sobald dort „Zuletzt abgeglichen“ steht: Auf dem ersten Handy an derselben Stelle <b>Jemanden einladen</b> antippen. Auf dem neuen Handy die App installieren und unter <b>Gemeinsame Bibliothek</b> den QR-Code mit <b>Einladung scannen</b> lesen. Ist die Person nicht da, schickt ihr den Link, und sie tippt auf <b>Einladung einfügen</b>. Eine Einladung gilt 24 Stunden und nur für ein Handy. Schickt sie nur an Menschen, die alles sehen und ändern dürfen; für Freunde ist Schritt 10 gedacht.</p>
 
 <h2>9. Sicherung und Updates einschalten</h2>
 <p>Mit <code>crontab -e</code> diese Zeilen ergänzen. Jede Nacht wird gesichert, jeden Montag kommen die Sicherheitsupdates für die Container:</p>
@@ -147,7 +148,7 @@ docker compose exec sync python server.py set-gameupc-key</pre>
 
 <h2>Später nützlich</h2>
 <table>
-<tr><td>Verlorenes Handy sperren</td><td><code>docker compose exec sync python server.py remove-key "Handy Anna"</code></td></tr>
+<tr><td>Verlorenes Handy sperren</td><td><code>docker compose exec sync python server.py remove-key "Handy Anna"</code><br>Damit enden auch alle offenen Einladungen. <code>list-keys</code> zeigt alle Handys mit Zugang.</td></tr>
 <tr><td>Gästelink sperren</td><td><code>docker compose exec sync python server.py remove-guest "Spieleabend"</code></td></tr>
 <tr><td>Sicherungen anzeigen</td><td><code>docker compose exec sync python server.py list-backups</code></td></tr>
 <tr><td>Sicherung zurückspielen</td><td><code>docker compose exec sync python server.py restore NAME.db</code></td></tr>
@@ -181,6 +182,8 @@ docker compose exec sync python server.py set-gameupc-key</pre>
 <tr><td><code>GET /v1/bgg/search</code>, <code>/v1/bgg/thing</code></td><td>Titelsuche und Spieldetails von BoardGameGeek</td></tr>
 <tr><td><code>GET /v1/gameupc/find</code>, <code>/v1/gameupc/warmup</code><br><code>POST /v1/gameupc/confirm</code></td><td>Barcode nachschlagen, den Dienst vorab wecken, ein richtig erkanntes Spiel zurückmelden</td></tr>
 <tr><td><code>GET /v1/guests</code><br><code>POST /v1/guests/add</code>, <code>/v1/guests/remove</code></td><td>Links für Freunde ansehen, anlegen, sperren</td></tr>
+<tr><td><code>POST /v1/invites/add</code>, <code>/v1/invites/remove</code><br><code>POST /v1/join</code></td><td>ein weiteres Handy einladen, die Einladung zurückziehen, sie gegen einen eigenen Schlüssel tauschen</td></tr>
+<tr><td><code>GET /einladung</code></td><td>die Seite hinter dem Einladungslink, erklärt nur die Schritte</td></tr>
 <tr><td><code>GET /gast</code></td><td>die Webseite für Freunde, noch ohne Spiele</td></tr>
 <tr><td><code>GET /v1/guest/games</code>, <code>/v1/guest/photo</code></td><td>die Spiele und Fotos für diese Webseite, nur mit dem Schlüssel aus dem Link</td></tr></table>
 <p>Jede Angabe, alle Antworten und Fehlernummern stehen in <code>docs/sync-api.md</code>.</p>

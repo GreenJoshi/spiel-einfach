@@ -67,6 +67,10 @@
         android:name="io.github.greenjoshi.spieleinfach.ui.GuestsFragment"
         android:label="@string/guest_links" />
     <fragment
+        android:id="@+id/duplicatesFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.DuplicatesFragment"
+        android:label="@string/duplicates" />
+    <fragment
         android:id="@+id/peopleFragment"
         android:name="io.github.greenjoshi.spieleinfach.ui.PeopleFragment"
         android:label="@string/family" />

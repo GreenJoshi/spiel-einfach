@@ -1,8 +1,6 @@
 package io.github.greenjoshi.spieleinfach.ui;
 
 import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
@@ -15,10 +13,6 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
-import com.google.zxing.BarcodeFormat;
-import com.google.zxing.WriterException;
-import com.google.zxing.common.BitMatrix;
-import com.google.zxing.qrcode.QRCodeWriter;
 
 import java.text.DateFormat;
 import java.util.Date;
@@ -35,7 +29,6 @@ import io.github.greenjoshi.spieleinfach.databinding.ItemSettingBinding;
 /** Links, mit denen Freunde die Spiele im Browser ansehen; Antippen zeigt QR-Code, Teilen und Sperren. */
 @AndroidEntryPoint
 public class GuestsFragment extends Fragment {
-    private static final int QR_SIZE = 720;
     private GuestsViewModel viewModel;
 
     public GuestsFragment() {
@@ -128,7 +121,7 @@ public class GuestsFragment extends Fragment {
             dialog.setMessage(getString(R.string.guest_link_elsewhere, validity(link)));
         } else {
             DialogGuestLinkBinding binding = DialogGuestLinkBinding.inflate(getLayoutInflater());
-            binding.code.setImageBitmap(qrCode(link.url()));
+            binding.code.setImageBitmap(QrCode.draw(link.url()));
             binding.validity.setText(getString(R.string.guest_link_hint, validity(link)));
             dialog.setView(binding.getRoot()).setPositiveButton(R.string.share, (d, which) -> share(link.url()));
         }
@@ -151,19 +144,5 @@ public class GuestsFragment extends Fragment {
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.lock, (d, which) -> viewModel.remove(link))
                 .show();
-    }
-
-    /** Immer schwarz auf weiß, sonst lesen ihn manche Kameras im dunklen Design nicht. */
-    private static Bitmap qrCode(String text) {
-        try {
-            BitMatrix code = new QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, QR_SIZE, QR_SIZE);
-            int[] pixels = new int[QR_SIZE * QR_SIZE];
-            for (int i = 0; i < pixels.length; i++) {
-                pixels[i] = code.get(i % QR_SIZE, i / QR_SIZE) ? Color.BLACK : Color.WHITE;
-            }
-            return Bitmap.createBitmap(pixels, QR_SIZE, QR_SIZE, Bitmap.Config.RGB_565);
-        } catch (WriterException e) {
-            throw new IllegalStateException(e); // So lang wird keine Adresse.
-        }
     }
 }

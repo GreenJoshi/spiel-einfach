@@ -100,7 +100,7 @@ public class SyncRepository {
         }
         store.apply(pending, response.changes()).forEach(reminders::dismiss);
         settings.savePosition(response.library(), response.revision());
-        settings.saveOffers(response.bgg(), response.gameUpc());
+        settings.saveOffers(response.bgg(), response.gameUpc(), response.invites());
         reminders.planNext();
         return store.capture().isEmpty();
     }

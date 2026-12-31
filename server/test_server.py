@@ -390,6 +390,68 @@ class ServerTest(unittest.TestCase):
             server.restore(next(server.BACKUPS.glob("*.db")).name)
         self.assertEqual(401, self.request("GET", "/v1/guest/games")[0])
 
+    def invite(self, name="Handy%20Ben"):
+        status, content = self.request("POST", "/v1/invites/add?name=" + name)
+        self.assertEqual(200, status)
+        return json.loads(content)["key"]
+
+    def test_invitation_gives_a_phone_its_own_key_once(self):
+        self.assertEqual(True, self.sync()["invites"])
+        code = self.invite()
+        for method, target in [("POST", "/v1/sync"), ("GET", "/v1/guests"), ("GET", "/v1/guest/games")]:
+            self.assertEqual(401, self.request(method, target, key=code)[0])
+        status, content = self.request("POST", "/v1/join", key=code)
+        key = json.loads(content)["key"]
+        self.assertEqual(200, status)
+        self.assertEqual(200, self.request("POST", "/v1/sync", b'{"since":0,"changes":[]}', key=key)[0])
+        self.assertEqual(410, self.request("POST", "/v1/join", key=code)[0])
+        self.assertEqual(409, self.request("POST", "/v1/invites/add?name=Handy%20Ben")[0])
+        with server.database() as db:
+            self.assertNotIn(key, str(db.execute("SELECT * FROM keys").fetchall()))
+
+    def test_only_one_of_two_phones_can_use_an_invitation(self):
+        code, keys = self.invite(), []
+        threads = [threading.Thread(target=lambda: keys.append(server.accept_invite(code))) for _ in range(8)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        self.assertEqual(8, len(keys))
+        self.assertEqual(1, len([key for key in keys if key]))
+
+    def test_invitations_end(self):
+        def join(code):
+            server.wrong_keys.clear()
+            return self.request("POST", "/v1/join", key=code)[0]
+        code = self.invite()
+        with server.database() as db:
+            db.execute("UPDATE invites SET expires = ?", (int(time.time()),))
+        self.assertEqual(410, join(code))
+        old, new = self.invite(), self.invite()
+        self.assertEqual(410, join(old))
+        self.assertEqual(200, self.request("POST", "/v1/invites/remove?name=Handy%20Ben")[0])
+        self.assertEqual(410, join(new))
+        code = self.invite()
+        with contextlib.redirect_stdout(io.StringIO()):
+            server.backup()
+            server.restore(next(server.BACKUPS.glob("*.db")).name)
+            self.assertEqual(410, join(code))
+            code = self.invite()
+            server.remove_key("Test")
+        self.assertEqual(410, join(code))
+
+    def test_only_the_family_invites_and_guessing_is_slowed_down(self):
+        self.assertEqual(401, self.request("POST", "/v1/invites/add?name=Eva", key=self.add_guest())[0])
+        for name in ["", "%0A", "a" * 41]:
+            self.assertEqual(400, self.request("POST", "/v1/invites/add?name=" + name)[0])
+        self.assertEqual(405, self.request("GET", "/v1/join")[0])
+        server.wrong_keys.clear()
+        answers = [self.request("POST", "/v1/join", key="falsch")[0] for _ in range(server.MAX_WRONG_KEYS + 1)]
+        self.assertEqual([410] * server.MAX_WRONG_KEYS + [429], answers)
+        for number in range(server.MAX_KEYS - 1):
+            self.invite(f"Handy{number}")
+        self.assertEqual(507, self.request("POST", "/v1/invites/add?name=Eva")[0])
+
     def test_categories_match_the_app(self):
         source = Path(__file__).parent.parent / "app/src/main/java/io/github/greenjoshi/spieleinfach/domain/Category.java"
         if not source.exists():

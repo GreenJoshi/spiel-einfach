@@ -171,10 +171,12 @@ public class SyncTest {
         SyncCodec.Response old = SyncCodec.parseResponse(start + "}");
         assertFalse(old.bgg());
         assertFalse(old.gameUpc());
+        assertFalse(old.invites());
         // Ältere Server nennen noch App-Versionen; das stört nicht.
-        SyncCodec.Response offers = SyncCodec.parseResponse(start + ",\"bgg\":true,\"gameupc\":true,\"update\":{}}");
+        SyncCodec.Response offers = SyncCodec.parseResponse(start + ",\"bgg\":true,\"gameupc\":true,\"invites\":true,\"update\":{}}");
         assertTrue(offers.bgg());
         assertTrue(offers.gameUpc());
+        assertTrue(offers.invites());
     }
 
     @Test

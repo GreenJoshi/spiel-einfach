@@ -76,6 +76,12 @@ public class SettingsFragment extends Fragment {
             binding.incomplete.getRoot().setVisibility(count == 0 ? View.GONE : View.VISIBLE);
             binding.incomplete.summary.setText(getResources().getQuantityString(R.plurals.game_count, count, count));
         });
+        show(binding.duplicates, R.drawable.ic_dice, R.string.duplicates, R.string.duplicates,
+                () -> NavHostFragment.findNavController(this).navigate(R.id.duplicatesFragment));
+        viewModel.getDuplicateCount().observe(getViewLifecycleOwner(), count -> {
+            binding.duplicates.getRoot().setVisibility(count == 0 ? View.GONE : View.VISIBLE);
+            binding.duplicates.summary.setText(getResources().getQuantityString(R.plurals.game_count, count, count));
+        });
         show(binding.sources, R.drawable.ic_search, R.string.sources, R.string.sources_setting,
                 () -> NavHostFragment.findNavController(this).navigate(R.id.sourcesFragment));
         show(binding.shelves, R.drawable.ic_shelf, R.string.shelves, R.string.shelves_setting,

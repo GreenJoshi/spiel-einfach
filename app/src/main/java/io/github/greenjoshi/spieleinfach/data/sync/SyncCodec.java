@@ -53,9 +53,9 @@ final class SyncCodec {
         }
     }).create();
 
-    /** bgg, gameUpc: Der Server fragt diese Dienste für die Handys ab. */
+    /** bgg, gameUpc: Der Server fragt diese Dienste für die Handys ab. invites: Er kennt Einladungen. */
     record Response(String library, long revision, List<SyncRecord> changes, boolean bgg,
-                    boolean gameUpc) {
+                    boolean gameUpc, boolean invites) {
     }
 
     private SyncCodec() {
@@ -114,7 +114,8 @@ final class SyncCodec {
                     changes.add(record);
                 }
             }
-            return new Response(library, revision, changes, isTrue(root.get("bgg")), isTrue(root.get("gameupc")));
+            return new Response(library, revision, changes, isTrue(root.get("bgg")), isTrue(root.get("gameupc")),
+                    isTrue(root.get("invites")));
         } catch (IllegalStateException | NullPointerException | NumberFormatException
                  | UnsupportedOperationException | ClassCastException e) {
             throw new JsonParseException(e);

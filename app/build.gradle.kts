@@ -25,8 +25,8 @@ android {
         applicationId = "io.github.greenjoshi.spieleinfach"
         minSdk = 26
         targetSdk = 36
-        versionCode = 14
-        versionName = "0.5.0"
+        versionCode = 15
+        versionName = "0.5.1"
         // Öffentliches Repository, in dem die App nach neuen Versionen sieht.
         buildConfigField("String", "UPDATE_REPOSITORY", "\"GreenJoshi/spiel-einfach\"")
         buildConfigField("String", "BGG_TOKEN", secret("bgg.token"))

@@ -52,9 +52,14 @@ public class SyncSettings {
         return isConnected() && preferences.getBoolean("gameupc", false);
     }
 
+    public boolean offersInvites() {
+        return isConnected() && preferences.getBoolean("invites", false);
+    }
+
     /** Was der Server bei jedem Abgleich über sich mitteilt. */
-    void saveOffers(boolean bgg, boolean gameUpc) {
-        preferences.edit().putBoolean("bgg", bgg).putBoolean("gameupc", gameUpc).apply();
+    void saveOffers(boolean bgg, boolean gameUpc, boolean invites) {
+        preferences.edit().putBoolean("bgg", bgg).putBoolean("gameupc", gameUpc)
+                .putBoolean("invites", invites).apply();
     }
 
     public boolean isConnected() {

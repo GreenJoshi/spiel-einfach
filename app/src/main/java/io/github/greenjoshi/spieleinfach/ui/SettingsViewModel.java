@@ -13,6 +13,7 @@ import javax.inject.Inject;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
 import io.github.greenjoshi.spieleinfach.R;
+import io.github.greenjoshi.spieleinfach.data.repository.DuplicateRepository;
 import io.github.greenjoshi.spieleinfach.data.repository.GameRepository;
 import io.github.greenjoshi.spieleinfach.data.repository.LoanRepository;
 import io.github.greenjoshi.spieleinfach.data.repository.SampleGames;
@@ -27,6 +28,7 @@ public class SettingsViewModel extends ViewModel {
     private final SampleGames samples;
     private final LiveData<Boolean> hasSamples;
     private final LiveData<Integer> incompleteCount;
+    private final LiveData<Integer> duplicateCount;
     private final LoanRepository loans;
     private final LiveData<List<String>> friends;
     private final LiveData<SyncSettings.Status> syncStatus;
@@ -41,7 +43,9 @@ public class SettingsViewModel extends ViewModel {
 
     @Inject
     public SettingsViewModel(GameRepository games, SampleGames samples, LoanRepository loans,
-                             SyncSettings syncSettings, BackupRepository backups, UpdateRepository updates) {
+                             SyncSettings syncSettings, BackupRepository backups, UpdateRepository updates,
+                             DuplicateRepository duplicates) {
+        duplicateCount = Transformations.map(duplicates.getDuplicates(), List::size);
         this.updates = updates;
         this.backups = backups;
         syncStatus = syncSettings.getStatus();
@@ -136,6 +140,10 @@ public class SettingsViewModel extends ViewModel {
     /** So vielen Spielen fehlen Eckdaten. */
     LiveData<Integer> getIncompleteCount() {
         return incompleteCount;
+    }
+
+    LiveData<Integer> getDuplicateCount() {
+        return duplicateCount;
     }
 
     LiveData<Boolean> hasSamples() {

@@ -69,7 +69,8 @@ public class HttpFetcher {
                 case 429:
                     throw new LookupException(sourceName + " ist gerade überlastet. Bitte gleich noch mal versuchen.");
                 default:
-                    throw new LookupException(sourceName + " antwortet nicht richtig (Fehler " + response.code() + ").");
+                    throw new LookupException(sourceName + " antwortet nicht richtig (Fehler " + response.code() + ").",
+                            response.code());
             }
             if (response.body().source().request(maxBytes + 1)) {
                 throw new LookupException("Die Antwort von " + sourceName + " ist zu groß.");

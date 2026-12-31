@@ -15,7 +15,7 @@
 
     <!-- Gelb mit dunkler Schrift, im hellen wie im dunklen Design. -->
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/update_notice"
+        android:id="@+id/notice"
         style="@style/Widget.Material3.CardView.Filled"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -34,7 +34,7 @@
             android:paddingEnd="4dp">
 
             <TextView
-                android:id="@+id/update_text"
+                android:id="@+id/notice_text"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -43,7 +43,7 @@
                 android:textColor="?attr/colorOnSecondaryContainer" />
 
             <Button
-                android:id="@+id/update_show"
+                android:id="@+id/notice_show"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -51,7 +51,7 @@
                 android:textColor="?attr/colorOnSecondaryContainer" />
 
             <ImageButton
-                android:id="@+id/update_close"
+                android:id="@+id/notice_close"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"

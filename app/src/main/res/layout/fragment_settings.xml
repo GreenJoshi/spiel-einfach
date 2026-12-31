@@ -75,6 +75,9 @@
                 android:id="@+id/incomplete"
                 layout="@layout/item_setting" />
             <include
+                android:id="@+id/duplicates"
+                layout="@layout/item_setting" />
+            <include
                 android:id="@+id/sources"
                 layout="@layout/item_setting" />
             <include

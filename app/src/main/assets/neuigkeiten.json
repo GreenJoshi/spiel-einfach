@@ -1,4 +1,8 @@
 [
+  {"versionCode": 15, "versionName": "0.5.1", "changes": [
+    "Doppelte Spiele: Die App erkennt sie und legt sie auf Wunsch zusammen, etwa wenn zwei Handys dasselbe gescannt haben",
+    "Einladen: Weitere Handys kommen mit einem QR-Code oder Link in die gemeinsame Bibliothek"
+  ]},
   {"versionCode": 14, "versionName": "0.5.0", "changes": [
     "Neue Versionen kommen jetzt von GitHub, auch ohne Familienserver",
     "Die mitgelieferten Daten von 2022 sind entfallen, Angaben kommen direkt von BoardGameGeek"
