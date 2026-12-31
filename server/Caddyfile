@@ -1,0 +1,25 @@
+{
+	admin off
+	servers {
+		# Ohne HTTP/3: weniger Angriffsfläche, und die Zeitgrenzen gelten für jede Verbindung.
+		protocols h1 h2
+		max_header_size 16KB
+		timeouts {
+			read_header 10s
+			read_body 60s
+			write 5m
+			idle 2m
+		}
+	}
+}
+
+{$DOMAIN} {
+	request_body {
+		max_size 10MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy sync:8765
+}

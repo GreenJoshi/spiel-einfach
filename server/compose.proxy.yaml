@@ -1,0 +1,6 @@
+# Nur wenn auf dem Server schon ein Proxy für HTTPS läuft: der Familienserver ist dann
+# ausschließlich auf dem Server selbst unter 127.0.0.1:8765 erreichbar.
+services:
+  sync:
+    ports:
+      - "127.0.0.1:8765:8765"

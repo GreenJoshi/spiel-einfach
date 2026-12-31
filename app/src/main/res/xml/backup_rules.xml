@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Die Zugangsdaten für Familienserver, BoardGameGeek und GameUPC sollen das Handy nicht verlassen. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="sync.xml" />
+    <exclude domain="sharedpref" path="bgg.xml" />
+    <exclude domain="sharedpref" path="gameupc.xml" />
+</full-backup-content>

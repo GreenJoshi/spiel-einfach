@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Der Familienserver für „Spiel einfach!“</title>
+<style>
+@page{size:A4;margin:16mm 18mm 18mm;@bottom-right{content:counter(page) " / " counter(pages);font:9pt sans-serif;color:#4D586B}}
+*{box-sizing:border-box}body{font:10.5pt/1.45 "Noto Sans","DejaVu Sans",sans-serif;color:#111827;margin:0;-webkit-print-color-adjust:exact}
+header{display:flex;gap:16px;align-items:center;margin-bottom:12px}header img{width:70px;height:70px;border-radius:16px;background:#151828}
+h1{font-size:22pt;line-height:1.15;margin:0}header p{margin:3px 0 0;color:#4D586B}
+h2{font-size:13.5pt;margin:18px 0 4px;color:#1D4ED8;break-after:avoid}p,ul{margin:5px 0}p{break-inside:avoid}ul{padding-left:20px}li{margin:2px 0}
+pre{background:#151828;color:#F3F6FB;padding:8px 12px;border-radius:8px;font:9pt/1.5 "Noto Sans Mono","DejaVu Sans Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;break-inside:avoid}
+code{font:9.2pt "Noto Sans Mono","DejaVu Sans Mono",monospace;background:#E8EEF7;padding:1px 4px;border-radius:4px}
+.box{background:#FFF4CF;border-radius:8px;padding:8px 13px;margin:9px 0;break-inside:avoid}.blue{background:#DBE6FF}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:9.8pt}td{vertical-align:top;padding:5px 8px;border-bottom:1px solid #D3DBE8}tr{break-inside:avoid}td:first-child{width:35%}
+.part{font-size:17pt;margin:26px 0 6px;color:#111827;border-bottom:3px solid #FFCF3F;padding-bottom:4px}.new{break-before:page;margin-top:0}
+.flow{display:flex;align-items:center;gap:6px;margin:12px 0;break-inside:avoid;text-align:center;font-size:9.5pt}.flow>div{flex:1;background:#E8EEF7;border-radius:10px;padding:9px 8px}.flow .main{background:#1D4ED8;color:#FFF}.flow>span{flex:none;font-size:15pt;color:#4D586B}.flow b{display:block;font-size:10.5pt}
+.code td:first-child{width:43%}
+</style></head><body>
+<header><img src="../app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png" alt=""><div><h1>Der Familienserver</h1><p>Eine Spielesammlung für mehrere Handys mit „Spiel einfach!“</p></div></header>
+<h2 class="part">Teil 1: Der Überblick</h2>
+<h2>Worum geht es?</h2>
+<p>„Spiel einfach!“ verwaltet eure Brettspiele auf dem Handy, dafür braucht ihr keinen Server. Erst wenn <b>mehrere Handys dieselbe Sammlung</b> zeigen sollen, muss es einen gemeinsamen Ort geben. Das ist der Familienserver: ein kleines Programm auf einem gemieteten oder eigenen Rechner, der immer an ist.</p>
+
+<h2>Was macht er?</h2>
+<ul><li><b>Abgleichen:</b> Er bringt alle Handys auf denselben Stand. Das ist seine Hauptaufgabe.</li>
+<li><b>Zeigen:</b> Freunde können eure Spiele über einen Link im Browser ansehen, aber nichts ändern.</li>
+<li><b>Nachschlagen</b> (wenn ihr wollt): Er fragt für eure Handys BoardGameGeek nach Spielerzahl, Dauer und Beschreibung und GameUPC, welches Spiel zu einem Barcode gehört.</li></ul>
+
+<h2>Wie hängt das zusammen?</h2>
+<div class="flow"><div><b>Eure Handys</b>jedes mit der ganzen Sammlung</div><span>⇄</span><div class="main"><b>Familienserver</b>gemeinsamer Stand</div><span>→</span><div><b>BoardGameGeek, GameUPC</b>Angaben zu Spielen</div></div>
+<div class="flow"><div><b>Freunde</b>im Browser, nur ansehen</div><span>→</span><div class="main"><b>Familienserver</b>Gästeseite</div></div>
+<p><b>Ein Beispiel:</b> Anna verleiht ein Spiel und trägt das auf ihrem Handy ein. Sobald es im WLAN ist, schickt es dem Server nur diese eine Änderung. Öffnet Ben später die App, fragt sein Handy: „Was ist neu, seit ich zuletzt da war?“ und bekommt Annas Eintrag. Ohne Netz arbeiten beide einfach weiter, abgeglichen wird später. Haben beide dasselbe geändert, gilt die neuere Änderung.</p>
+
+<h2>Welche Daten liegen wo?</h2>
+<table><tr><td>Auf jedem Handy</td><td>die ganze Sammlung und der eigene Zugangsschlüssel, dieser verschlüsselt</td></tr>
+<tr><td>Auf eurem Server</td><td>dieselbe Sammlung mit Notizen, eigenen Fotos und den <b>Namen</b> von Familie und Freunden, dazu die Sicherungen. Wer den Server verwaltet, kann das alles lesen.</td></tr>
+<tr><td>Bei Freunden mit Link</td><td>Titel, Eckdaten, Beschreibungen, Bilder (auch eure eigenen Fotos) und ob ein Spiel verliehen ist, aber keine Notizen und keine Namen</td></tr>
+<tr><td>Bei BoardGameGeek, GameUPC</td><td>nur gesuchte Titel, Spielnummern und Barcodes. Die meisten Bilder laden Handys und Gästeseite direkt aus dem Netz, der Anbieter sieht dabei wie jede Webseite eure Internetadresse.</td></tr></table>
+<p>Der Entwickler der App bekommt nichts davon. Alles läuft verschlüsselt (HTTPS), und ohne gültigen Schlüssel gibt der Server keine Spiele heraus.</p>
+
+<h2>Welchen Weg nehmt ihr?</h2>
+<ul><li><b>Den fertigen Server einrichten:</b> Teil 2. Programmieren müsst ihr nichts, solltet euch aber an die Befehlszeile trauen.</li>
+<li><b>Verstehen, wie er arbeitet, oder selbst einen schreiben:</b> Teil 3.</li></ul>
+
+<h2 class="part new">Teil 2: Den fertigen Server einrichten</h2>
+<p>Der Weg in Kürze: den Rechner absichern (Schritt 1), eine Adresse geben (2), den Server starten und prüfen (3 bis 5), Handys verbinden (6 bis 8), Sicherungen einschalten (9).</p>
+<h2>Was dabei startet</h2>
+<p>Alles Nötige liegt im Ordner <code>server</code> des Projekts. Es starten zwei <b>Container</b>, das sind abgeschottete Programme, die Docker verwaltet:</p>
+<table><tr><td><b>caddy</b></td><td>nimmt Anfragen aus dem Internet an und verschlüsselt sie</td></tr>
+<tr><td><b>sync</b></td><td>der Familienserver mit der Datenbank, von außen nur über caddy erreichbar</td></tr></table>
+
+<h2>Das legt ihr bereit</h2>
+<ul><li>einen Server mit Ubuntu, dazu den Zugang zum Kundenbereich des Anbieters</li>
+<li>eine Domain, bei der ihr eine Subdomain anlegen könnt</li>
+<li>den Projektordner: auf der GitHub-Seite <b>Code</b> → <b>Download ZIP</b>, dann entpacken</li>
+<li>einen Passwortmanager für die Schlüssel der Handys</li>
+<li>wenn ihr wollt, einen Token von BoardGameGeek (<code>boardgamegeek.com/using_the_xml_api</code>) und einen Schlüssel von GameUPC (beim Betreiber anfragen, <code>gameupc.com</code>)</li></ul>
+<div class="box blue">Ersetzt überall <code>spiele.example.org</code> durch eure Adresse und <code>benutzer@server</code> durch euren Zugang zum Server. <b>Geht der Reihe nach vor.</b> Klappt ein Schritt nicht, macht erst weiter, wenn er geklärt ist.</div>
+
+<h2>1. Server ansehen und absichern</h2>
+<p>Ein Server im Internet wird ständig automatisch angegriffen. Darum kommt das zuerst.</p>
+<p><b>a) Anmelden und nachsehen,</b> was dort schon läuft. Diese Befehle ändern nichts:</p>
+<pre>ssh benutzer@server
+lsb_release -ds; uname -rv
+sudo docker version --format '{{.Server.Version}}'; sudo docker compose version
+sudo docker ps
+sudo ss -tlnp</pre>
+<p>Die letzte Liste zeigt offene Ports. Steht dort schon <code>:80</code> oder <code>:443</code>, merkt es euch für Schritt 4. Fehlt Docker, installiert es nach <code>docs.docker.com/engine/install/ubuntu</code>.</p>
+<p><b>b) Alles aktualisieren</b> und Sicherheitsupdates automatisch einspielen lassen. Der Server startet dabei neu, auch später bei Bedarf von selbst. Läuft dort noch etwas anderes, sprecht das vorher ab:</p>
+<pre>sudo apt update &amp;&amp; sudo apt full-upgrade
+sudo apt install unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades
+sudo tee /etc/apt/apt.conf.d/52reboot &lt;&lt;'ENDE'
+Unattended-Upgrade::Automatic-Reboot "true";
+ENDE
+sudo reboot</pre>
+<p>Docker sollte danach mindestens Version 29.8.2 haben.</p>
+<p><b>c) Die Lücke „Dirty Wrap“ schließen</b> (CVE-2026-145930). Mit ihr können Angreifer aus einem Container ausbrechen. Seht zuerst nach, ob es einen korrigierten Kernel gibt: <code>ubuntu.com/security/CVE-2026-145930</code>. Steht dort für eure Version „Fixed“ und habt ihr diesen Kernel installiert, überspringt diesen Punkt. Am 01.01.2027 gab es noch keinen. Bis dahin wird das betroffene Modul gesperrt. Erst prüfen:</p>
+<pre>ip -br link show type bond
+grep CONFIG_TLS= /boot/config-$(uname -r)</pre>
+<div class="box"><b>Nur weitermachen,</b> wenn der erste Befehl nichts ausgibt und der zweite <code>CONFIG_TLS=m</code> zeigt. Sonst kann der Server unerreichbar werden oder die Sperre wirkt nicht. Holt euch dann Hilfe und startet den Familienserver noch nicht.</div>
+<pre>echo 'install tls /bin/false' | sudo tee /etc/modprobe.d/dirtywrap.conf
+lsmod | grep -qw tls &amp;&amp; sudo modprobe -r tls
+sudo modprobe tls; lsmod | grep -w tls</pre>
+<p>Richtig ist: <code>sudo modprobe tls</code> meldet einen Fehler, und <code>lsmod</code> gibt nichts aus.</p>
+<p><b>d) Nur noch mit SSH-Schlüssel anmelden.</b> Ein SSH-Schlüssel ist eine Datei auf eurem Rechner, die das Passwort ersetzt. Meldet ihr euch bisher als <code>root</code> an, legt auf dem Server zuerst einen eigenen Benutzer an: <code>adduser benutzer &amp;&amp; adduser benutzer sudo</code>. Dann auf <b>eurem Rechner</b>:</p>
+<pre>ssh-keygen -t ed25519        # nur, wenn ihr noch keinen habt
+ssh-copy-id benutzer@server
+ssh benutzer@server          # muss jetzt ohne Server-Passwort gehen</pre>
+<p>Erst wenn das klappt, auf dem Server die Anmeldung mit Passwort abschalten. <b>Lasst dieses Fenster offen,</b> bis die Anmeldung in einem zweiten Fenster noch einmal geklappt hat, sonst sperrt ihr euch womöglich aus:</p>
+<pre>sudo tee /etc/ssh/sshd_config.d/00-sicher.conf &lt;&lt;'ENDE'
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+ENDE
+sudo sshd -t &amp;&amp; sudo systemctl reload ssh</pre>
+<p><b>e) Firewall:</b> Lasst im Kundenbereich des Anbieters nur die Ports 22 (Anmeldung), 80 und 443 (Webseiten) offen, dazu die von anderen Programmen, die ihr dort braucht. Eine Firewall auf dem Server selbst (ufw) hält Ports von Docker nicht zuverlässig zu.</p>
+<p><b>f) Zwei Schritte:</b> Schaltet beim Server- und beim Domain-Anbieter die Anmeldung in zwei Schritten ein.</p>
+<p><b>g) Docker ohne sudo:</b> Danach einmal ab- und wieder anmelden. Wer das darf, hat volle Rechte auf dem Server, also nur für euren eigenen Benutzer:</p>
+<pre>sudo usermod -aG docker $USER</pre>
+
+<h2>2. Domain auf den Server zeigen lassen</h2>
+<p>Beim Domain-Anbieter für <code>spiele.example.org</code> einen A-Eintrag mit der IPv4-Adresse des Servers anlegen. Das wirkt oft erst nach einigen Minuten. Prüfen, es muss die Adresse des Servers erscheinen:</p>
+<pre>getent hosts spiele.example.org</pre>
+
+<h2>3. Dateien auf den Server kopieren</h2>
+<p>Den ersten Befehl auf <b>eurem Rechner</b> im Projektordner ausführen, dann auf dem Server anmelden:</p>
+<pre>scp -r server benutzer@server:spiel-einfach
+ssh benutzer@server
+cd spiel-einfach</pre>
+<p>Alle weiteren Befehle laufen auf dem Server in diesem Ordner.</p>
+
+<h2>4. Adresse eintragen und starten</h2>
+<pre>echo 'DOMAIN=spiele.example.org' &gt; .env
+docker compose up -d --build</pre>
+<p>Der erste Befehl merkt sich eure Adresse, der zweite baut und startet beide Container. Sie starten nach einem Neustart des Servers von selbst. Das HTTPS-Zertifikat wird automatisch geholt und erneuert.</p>
+<div class="box"><b>Port 80 oder 443 schon belegt?</b> Dann läuft bereits ein Proxy. Startet nur den Familienserver und leitet die Adresse in eurem Proxy auf <code>http://127.0.0.1:8765</code> weiter (Anfragen bis 10 MB erlauben, <code>X-Forwarded-For</code> setzen):
+<pre>echo 'COMPOSE_FILE=compose.yaml:compose.proxy.yaml' &gt;&gt; .env
+docker compose up -d --build sync</pre></div>
+
+<h2>5. Prüfen</h2>
+<pre>curl https://spiele.example.org/health</pre>
+<p>Es muss <code>{}</code> erscheinen, ohne Zertifikatsfehler. Sonst hilft <code>docker compose logs --tail 50</code>.</p>
+
+<h2>6. Für jedes Handy einen Schlüssel anlegen</h2>
+<pre>docker compose exec sync python server.py add-key "Handy Anna"</pre>
+<p>Der Schlüssel wird nur einmal angezeigt. Bringt ihn sicher aufs Handy, am besten über einen Passwortmanager. Wer ihn hat, kann die ganze Bibliothek lesen und ändern.</p>
+
+<h2>7. BoardGameGeek und GameUPC eintragen (freiwillig)</h2>
+<p>Ohne diesen Schritt funktioniert der Abgleich genauso, nur das Nachschlagen über den Server fehlt.</p>
+<pre>docker compose exec sync python server.py set-bgg-token
+docker compose exec sync python server.py set-gameupc-key</pre>
+<p>Jeweils den Token oder Schlüssel einfügen und Enter drücken, die Eingabe bleibt unsichtbar. Beides bleibt auf dem Server, die Handys bekommen es nie zu sehen. Auf den Handys muss danach niemand etwas eintragen. Haltet euch an die Bedingungen der beiden Dienste, die Zugänge laufen auf euren Namen.</p>
+
+<h2>8. Handys verbinden</h2>
+<p>In der App: Zahnrad → <b>Gemeinsame Bibliothek</b> → Serveradresse <code>spiele.example.org</code> und Schlüssel eintragen → <b>Verbinden</b>. Speichert vorher unter Zahnrad → <b>Sicherung speichern</b> eine Sicherung. Beginnt mit dem Handy, auf dem die meisten Spiele sind, und verbindet die anderen erst, wenn dort „Zuletzt abgeglichen“ steht.</p>
+
+<h2>9. Sicherung und Updates einschalten</h2>
+<p>Mit <code>crontab -e</code> diese Zeilen ergänzen. Jede Nacht wird gesichert, jeden Montag kommen die Sicherheitsupdates für die Container:</p>
+<pre>15 3 * * * cd $HOME/spiel-einfach &amp;&amp; docker compose exec -T sync python server.py backup
+45 3 * * 1 $HOME/spiel-einfach/update.sh &gt; $HOME/spiel-einfach/update.log 2&gt;&amp;1</pre>
+<p>Seht ab und zu in <code>update.log</code> nach, ob alles geklappt hat. Die letzten 14 Sicherungen bleiben auf dem Server. Holt euch regelmäßig eine Kopie auf einen anderen Rechner, sonst gehen sie bei einem Angriff mit verloren. Sie enthalten Namen und Notizen, also gut aufbewahren:</p>
+<pre>docker compose cp sync:/data/backups .</pre>
+
+<h2>10. Spiele mit Freunden teilen</h2>
+<p>Das geht in der App: Zahnrad → <b>Links für Freunde</b> → <b>Neuer Link</b>. Freunde scannen den QR-Code oder bekommen den Link geschickt. Sie sehen eure Spiele im Browser und können filtern, aber nichts ändern. Notizen, Namen und wer etwas ausgeliehen hat bleiben verborgen. Sperren geht an derselben Stelle. Der Link ist der Schlüssel: Wer ihn hat, auch weitergeleitet, sieht die Seite.</p>
+
+<h2>11. Neue App-Versionen</h2>
+<p>Die App holt neue Versionen selbst von GitHub, mit dem Server hat das nichts zu tun. Beim ersten Mal installiert ihr die Datei <code>spiel-einfach.apk</code> von Hand. Danach zeigt die App neue Versionen an, einmal tippen und bestätigen genügt. Meldet sich Play Protect: <b>Weitere Details</b> → <b>Ohne Scan installieren</b>.</p>
+
+<h2>Später nützlich</h2>
+<table>
+<tr><td>Verlorenes Handy sperren</td><td><code>docker compose exec sync python server.py remove-key "Handy Anna"</code></td></tr>
+<tr><td>Gästelink sperren</td><td><code>docker compose exec sync python server.py remove-guest "Spieleabend"</code></td></tr>
+<tr><td>Sicherungen anzeigen</td><td><code>docker compose exec sync python server.py list-backups</code></td></tr>
+<tr><td>Sicherung zurückspielen</td><td><code>docker compose exec sync python server.py restore NAME.db</code></td></tr>
+<tr><td>Sofort aktualisieren</td><td><code>./update.sh</code></td></tr>
+<tr><td>Falsche Schlüssel ansehen</td><td><code>docker compose logs sync | grep Falscher</code><br>Einzelne sind normal, der Server bremst sie selbst aus.</td></tr>
+<tr><td>Verdacht auf einen Angriff</td><td><code>docker compose stop</code>, dann alle Schlüssel und Links für Freunde sperren und neu vergeben und BGG-Token und GameUPC-Schlüssel neu holen. Ist der Server selbst betroffen: neu aufsetzen und eine Sicherung zurückspielen.</td></tr>
+</table>
+<div class="box"><b>Vorsicht:</b> <code>docker compose down -v</code> löscht alle Daten samt den Sicherungen auf dem Server. Ohne <code>-v</code> ist der Befehl harmlos.</div>
+
+<h2 class="part new">Teil 3: Wie er arbeitet, und wie ihr selbst einen schreibt</h2>
+<h2>Die Idee</h2>
+<p>Der Server ist ein <b>gemeinsames Notizbuch mit Seitenzahlen</b>. Er versteht nichts von Spielen. Er nimmt Einträge an, gibt jedem eine fortlaufende Nummer und merkt sich je Eintrag die neueste Fassung. Ein Handy muss sich nur die letzte Nummer merken, die es gesehen hat, und bekommt beim nächsten Mal alles danach.</p>
+<p>Deshalb könnt ihr ihn in jeder Sprache nachbauen. Für den Abgleich reichen eine Datenbanktabelle und <b>eine einzige Adresse</b>. Alles andere ist freiwillig: Fehlt es, bietet die App die Funktion nicht an.</p>
+
+<h2>Was ist ein Endpunkt?</h2>
+<p>Ein Endpunkt ist eine Adresse, unter der ein Programm eine bestimmte Frage stellen kann, so wie eine Webseite eine Adresse für Menschen ist. Mit <b>GET</b> holt es etwas ab, mit <b>POST</b> schickt es etwas hin. Die Antwort kommt meist als <b>JSON</b>, einem einfachen Textformat. Jede Anfrage bringt den Zugangsschlüssel mit.</p>
+
+<h2>Das Gespräch beim Abgleich</h2>
+<p>Das Handy schickt eine Änderung und nennt mit <code>since</code> die letzte Nummer, die es kennt:</p>
+<pre>curl https://spiele.example.org/v1/sync \
+  -H 'Authorization: Bearer SCHLÜSSEL' -H 'Content-Type: application/json' \
+  -d '{"since": 41, "changes": [{"type": "game", "id": "a1", "updatedAt": 1798400000000,
+       "deleted": false, "data": {"title": "Catan", "minPlayers": 3}}]}'</pre>
+<p>Der Server übernimmt sie als Nummer 42 und antwortet mit allem, was nach 41 kam. Das Handy merkt sich die 42:</p>
+<pre>{"library": "b1946ac9", "revision": 42, "changes": [{"type": "game", "id": "a1", …}]}</pre>
+<div class="box"><b>Nicht mit eurer echten Bibliothek ausprobieren,</b> sonst landet das Testspiel auf allen Handys.</div>
+
+<h2>Alle Endpunkte</h2>
+<table class="code"><tr><td><code>POST /v1/sync</code></td><td>Abgleich, der einzige nötige Endpunkt</td></tr>
+<tr><td><code>GET /health</code></td><td>„Bist du da?“, ohne Schlüssel</td></tr>
+<tr><td><code>GET /v1/bgg/search</code>, <code>/v1/bgg/thing</code></td><td>Titelsuche und Spieldetails von BoardGameGeek</td></tr>
+<tr><td><code>GET /v1/gameupc/find</code>, <code>/v1/gameupc/warmup</code><br><code>POST /v1/gameupc/confirm</code></td><td>Barcode nachschlagen, den Dienst vorab wecken, ein richtig erkanntes Spiel zurückmelden</td></tr>
+<tr><td><code>GET /v1/guests</code><br><code>POST /v1/guests/add</code>, <code>/v1/guests/remove</code></td><td>Links für Freunde ansehen, anlegen, sperren</td></tr>
+<tr><td><code>GET /gast</code></td><td>die Webseite für Freunde, noch ohne Spiele</td></tr>
+<tr><td><code>GET /v1/guest/games</code>, <code>/v1/guest/photo</code></td><td>die Spiele und Fotos für diese Webseite, nur mit dem Schlüssel aus dem Link</td></tr></table>
+<p>Jede Angabe, alle Antworten und Fehlernummern stehen in <code>docs/sync-api.md</code>.</p>
+
+<h2>Einen eigenen Server schreiben</h2>
+<p><b>Das Mindeste:</b> <code>POST /v1/sync</code> mit diesen fünf Regeln.</p>
+<ul><li><b>Neuere gewinnt:</b> Übernehmt einen Eintrag nur, wenn sein <code>updatedAt</code> größer ist als das gespeicherte. Jede Übernahme bekommt die nächste Nummer.</li>
+<li><b>Gelöschtes bleibt vermerkt,</b> nur ohne Inhalt. Sonst bringt ein Handy, das lange weg war, es wieder mit.</li>
+<li><b>Eins nach dem anderen:</b> Zwei Handys dürfen nicht gleichzeitig schreiben. Erst speichern, dann antworten, beides in einer Transaktion.</li>
+<li><b>Inhalte nicht anfassen:</b> Gebt <code>data</code> genau so zurück, wie es kam. Neue App-Versionen ergänzen Felder.</li>
+<li><b>Eine feste Kennung</b> (<code>library</code>) für den Bestand. Nach dem Zurückspielen einer Sicherung muss sie neu sein, dann führen die Handys alles frisch zusammen.</li></ul>
+<p><b>Für die Sicherheit:</b> nur HTTPS mit gültigem Zertifikat (anders verbindet sich die App nicht), je Handy ein langer zufälliger Schlüssel, davon nur den Hash speichern, falsche Versuche bremsen, die Größe der Anfragen begrenzen und alles, was von außen kommt, prüfen.</p>
+<p><b>Zum Abschauen:</b> <code>tools/sync_test_server.py</code> zeigt den ganzen Abgleich in rund 60 Zeilen Python. Er vergisst beim Beenden alles, hat kein HTTPS und ist nur zum Ausprobieren auf dem eigenen Rechner gedacht. Mit Strg+C beendet ihr ihn.</p>
+
+<h2>Wo steht was im fertigen Server?</h2>
+<table><tr><td><code>server.py</code></td><td>Endpunkte, Abgleich, Schlüssel, Sicherungen und die Befehle aus Teil 2</td></tr>
+<tr><td><code>bgg.py</code>, <code>gameupc.py</code></td><td>Anfragen an BoardGameGeek und GameUPC</td></tr>
+<tr><td><code>guest.py</code>, <code>guest/</code></td><td>was Freunde sehen dürfen, und die Webseite dazu</td></tr>
+<tr><td><code>updates.py</code></td><td>verteilte früher App-Versionen, nur noch für Handys bis 0.4.9</td></tr>
+<tr><td><code>Caddyfile</code>, <code>compose.yaml</code>, <code>Dockerfile</code></td><td>HTTPS, Zusammenspiel und Abschottung der Container</td></tr>
+<tr><td><code>test_server.py</code></td><td>die Tests: <code>python3 -m unittest test_server</code></td></tr></table>
+</body></html>

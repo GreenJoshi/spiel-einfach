@@ -1,0 +1,16 @@
+*.iml
+.gradle/
+.idea/
+.kotlin/
+build/
+local.properties
+*.jks
+*.keystore
+keystore.properties
+.DS_Store
+
+# Private Fotos und Sicherungen, die im Projektordner liegen können
+/*.jpg
+/spiel-einfach-*.json
+/*.tar.gz
+/gradle/gradle-daemon-jvm.properties

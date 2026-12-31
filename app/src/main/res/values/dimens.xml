@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="outline">1.5dp</dimen>
+    <dimen name="marked_stroke">3dp</dimen>
+    <dimen name="list_end">96dp</dimen>
+    <dimen name="list_end_marking">160dp</dimen>
+</resources>

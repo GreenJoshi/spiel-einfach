@@ -1,0 +1,13 @@
+<!-- Klassische Spielfigur für Spiele ohne Cover; die Farben ergänzt Covers. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45.01,37.88C45.01,32.91 49.03,28.89 54.00,28.89C58.97,28.89 62.99,32.91 62.99,37.88C62.99,42.85 58.97,46.87 54.00,46.87C49.03,46.87 45.01,42.85 45.01,37.88Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46.56,46.87C51.21,49.35 56.79,49.35 61.44,46.87C62.68,48.11 62.37,49.66 60.82,50.59C62.06,59.27 65.47,66.71 69.50,72.91C71.67,76.32 70.12,79.11 66.40,79.11L41.60,79.11C37.88,79.11 36.33,76.32 38.50,72.91C42.53,66.71 45.94,59.27 47.18,50.59C45.63,49.66 45.32,48.11 46.56,46.87Z" />
+</vector>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp"
+        android:orientation="vertical">
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/update_card"
+            style="@style/Widget.Material3.CardView.Filled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="?attr/colorSecondaryContainer">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/update_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorOnSecondaryContainer"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/update_news"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSecondaryContainer" />
+
+                <Button
+                    android:id="@+id/update_install"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="?attr/colorOnSecondaryContainer"
+                    android:text="@string/update_install"
+                    android:textColor="?attr/colorSecondaryContainer" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:paddingHorizontal="6dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="6dp"
+            android:text="@string/manage"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_group"
+            android:clipToOutline="true"
+            android:orientation="vertical">
+            <include
+                android:id="@+id/refresh"
+                layout="@layout/item_setting" />
+            <include
+                android:id="@+id/incomplete"
+                layout="@layout/item_setting" />
+            <include
+                android:id="@+id/sources"
+                layout="@layout/item_setting" />
+            <include
+                android:id="@+id/shelves"
+                layout="@layout/item_setting" />
+
+            <include
+                android:id="@+id/tags"
+                layout="@layout/item_setting" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:paddingHorizontal="6dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="6dp"
+            android:text="@string/family_and_friends"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_group"
+            android:clipToOutline="true"
+            android:orientation="vertical">
+            <include
+                android:id="@+id/sync"
+                layout="@layout/item_setting" />
+            <include
+                android:id="@+id/guests"
+                layout="@layout/item_setting" />
+            <include
+                android:id="@+id/family"
+                layout="@layout/item_setting" />
+            <include
+                android:id="@+id/friends"
+                layout="@layout/item_setting" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:paddingHorizontal="6dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="6dp"
+            android:text="@string/backup_and_samples"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_group"
+            android:clipToOutline="true"
+            android:orientation="vertical">
+            <include
+                android:id="@+id/export_library"
+                layout="@layout/item_setting" />
+            <include
+                android:id="@+id/import_library"
+                layout="@layout/item_setting" />
+            <include
+                android:id="@+id/samples"
+                layout="@layout/item_setting" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/version"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

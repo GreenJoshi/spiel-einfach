@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/edit_game"
+        android:title="@string/edit" />
+    <item
+        android:id="@+id/refresh_game"
+        android:title="@string/refresh_details" />
+    <item
+        android:id="@+id/give_away"
+        android:title="@string/give_away" />
+    <item
+        android:id="@+id/delete_game"
+        android:title="@string/delete" />
+</menu>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SpielEinfach" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorOnBackground">@color/on_surface</item>
+        <item name="colorSurface">@color/background</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/card</item>
+        <item name="colorSurfaceContainerLow">@color/card</item>
+        <item name="colorSurfaceContainer">@color/card</item>
+        <item name="colorSurfaceContainerHigh">@color/card</item>
+        <item name="colorSurfaceContainerHighest">@color/card</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+        <item name="colorError">@color/error</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="shapeAppearanceMediumComponent">@style/Shape.SpielEinfach.Card</item>
+        <item name="colorControlActivated">?attr/colorPrimary</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SpielEinfach.Dialog</item>
+        <item name="chipStyle">@style/Widget.SpielEinfach.Chip</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.SpielEinfach.AddButton</item>
+    </style>
+
+    <!-- Der Rahmen von Material nimmt für Häkchen sonst das dunkle Gelb. -->
+    <style name="ThemeOverlay.SpielEinfach.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="colorControlActivated">?attr/colorPrimary</item>
+        <item name="checkboxStyle">@style/Widget.Material3.CompoundButton.CheckBox</item>
+    </style>
+
+    <style name="Shape.SpielEinfach.Card" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <style name="Widget.SpielEinfach.AddButton" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="iconTint">?attr/colorOnPrimary</item>
+    </style>
+
+    <style name="Text.SpielEinfach.Toolbar" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.SpielEinfach.Chip" parent="Widget.Material3.Chip.Assist">
+        <item name="chipBackgroundColor">@color/card</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipMinHeight">40dp</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="chipStartPadding">8dp</item>
+        <item name="chipEndPadding">8dp</item>
+        <item name="chipIconTint">?attr/colorPrimary</item>
+    </style>
+
+    <!-- Auswahl: gewählt = kräftig gefüllt. Ohne Häkchen, damit nichts verrutscht. -->
+    <style name="Widget.SpielEinfach.Chip.Option" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/option_background</item>
+        <item name="android:textColor">@color/option_text</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipMinHeight">44dp</item>
+        <item name="chipCornerRadius">22dp</item>
+        <item name="chipStartPadding">10dp</item>
+        <item name="chipEndPadding">10dp</item>
+        <item name="checkedIconVisible">false</item>
+    </style>
+
+    <style name="Widget.SpielEinfach.Chip.ActiveFilter" parent="Widget.Material3.Chip.Input">
+        <item name="chipBackgroundColor">?attr/colorPrimaryContainer</item>
+        <item name="android:textColor">?attr/colorOnPrimaryContainer</item>
+        <item name="closeIconTint">?attr/colorOnPrimaryContainer</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipMinHeight">40dp</item>
+        <item name="chipCornerRadius">20dp</item>
+    </style>
+</resources>

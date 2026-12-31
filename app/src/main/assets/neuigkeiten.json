@@ -1,0 +1,21 @@
+[
+  {"versionCode": 14, "versionName": "0.5.0", "changes": [
+    "Neue Versionen kommen jetzt von GitHub, auch ohne Familienserver",
+    "Die mitgelieferten Daten von 2022 sind entfallen, Angaben kommen direkt von BoardGameGeek"
+  ]},
+  {"versionCode": 13, "versionName": "0.4.9", "changes": [
+    "Der Hinweis auf eine neue Version bleibt stehen, bis du ihn öffnest oder schließt",
+    "Vor dem Installieren siehst du, was neu ist",
+    "Hinweis auf neue Versionen im dunklen Design gut lesbar"
+  ]},
+  {"versionCode": 12, "versionName": "0.4.8", "changes": [
+    "Links für Freunde: Sie sehen eure Spiele im Browser und suchen sich etwas aus",
+    "Barcodes erkennt die App über den Familienserver, ganz ohne eigenen Schlüssel"
+  ]},
+  {"versionCode": 9, "versionName": "0.4.5", "changes": [
+    "Beim Scannen kannst du die passende Ausgabe des Spiels wählen"
+  ]},
+  {"versionCode": 8, "versionName": "0.4.4", "changes": [
+    "Vorschläge zeigen nach den passenden auch etwas längere Spiele"
+  ]}
+]

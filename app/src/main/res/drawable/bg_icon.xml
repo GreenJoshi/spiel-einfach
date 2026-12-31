@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runde Fläche hinter Symbolen; auf der Spielseite in der Farbe des Spiels. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/container" />
+</shape>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/collectionFragment">
+    <fragment
+        android:id="@+id/collectionFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.CollectionFragment"
+        android:label="@string/collection" />
+    <fragment
+        android:id="@+id/addGameFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.AddGameFragment"
+        android:label="@string/add_game" />
+    <fragment
+        android:id="@+id/editGameFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.EditGameFragment"
+        android:label="" />
+    <fragment
+        android:id="@+id/gameFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.GameFragment"
+        android:label="" />
+    <fragment
+        android:id="@+id/labelsFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.LabelsFragment"
+        android:label="@string/lists">
+        <argument
+            android:name="kind"
+            android:defaultValue="LIST"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/tagsFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.LabelsFragment"
+        android:label="@string/tags">
+        <argument
+            android:name="kind"
+            android:defaultValue="TAG"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/shelvesFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.LabelsFragment"
+        android:label="@string/shelves">
+        <argument
+            android:name="kind"
+            android:defaultValue="SHELF"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/playFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.PlayFragment"
+        android:label="@string/play_title" />
+    <fragment
+        android:id="@+id/suggestionsFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.SuggestionsFragment"
+        android:label="@string/suggestions" />
+    <fragment
+        android:id="@+id/syncFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.SyncFragment"
+        android:label="@string/shared_library" />
+    <fragment
+        android:id="@+id/loansFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.LoansFragment"
+        android:label="@string/lent_games" />
+    <fragment
+        android:id="@+id/guestsFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.GuestsFragment"
+        android:label="@string/guest_links" />
+    <fragment
+        android:id="@+id/peopleFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.PeopleFragment"
+        android:label="@string/family" />
+    <fragment
+        android:id="@+id/refreshFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.RefreshFragment"
+        android:label="@string/refresh_details" />
+    <fragment
+        android:id="@+id/sourcesFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.SourcesFragment"
+        android:label="@string/sources" />
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.SettingsFragment"
+        android:label="@string/settings" />
+    <fragment
+        android:id="@+id/labelGamesFragment"
+        android:name="io.github.greenjoshi.spieleinfach.ui.CollectionFragment"
+        android:label="{title}">
+        <argument
+            android:name="title"
+            app:argType="string" />
+    </fragment>
+</navigation>

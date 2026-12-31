@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/collectionFragment"
+        android:icon="@drawable/ic_dice"
+        android:title="@string/collection_tab" />
+    <item
+        android:id="@+id/labelsFragment"
+        android:icon="@drawable/ic_list"
+        android:title="@string/lists" />
+    <item
+        android:id="@+id/playFragment"
+        android:icon="@drawable/ic_play"
+        android:title="@string/play_tab" />
+</menu>

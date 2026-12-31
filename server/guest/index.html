@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Unsere Spiele</title>
+<link rel="stylesheet" href="/gast/guest.css">
+<script src="/gast/guest.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Unsere Spiele</h1>
+  <p id="count" role="status">Wird geladen …</p>
+</header>
+<form id="filters" hidden>
+  <input id="search" type="search" placeholder="Spiel suchen" aria-label="Spiel suchen" autocomplete="off">
+  <div class="selects">
+    <label>Personen <select id="players"></select></label>
+    <label>Höchstens <select id="minutes"></select></label>
+    <label>Jüngste Person <select id="age"></select></label>
+  </div>
+  <details id="category-box">
+    <summary>Kategorien <span id="category-summary"></span></summary>
+    <p>1× tippen: gewünscht, 2×: ausschließen</p>
+    <div id="categories"></div>
+  </details>
+  <div class="actions">
+    <button type="button" id="random">Überrasch uns</button>
+    <button type="reset" id="reset" class="quiet" hidden>Zurücksetzen</button>
+  </div>
+</form>
+<main id="games"></main>
+<footer id="credit" hidden>
+  <a href="https://boardgamegeek.com" target="_blank" rel="noopener noreferrer"><img src="/gast/powered_by_bgg.png" width="150" height="44" alt="Powered by BoardGameGeek"></a>
+</footer>
+<dialog id="details" aria-labelledby="details-title">
+  <button type="button" id="close" aria-label="Schließen">✕</button>
+  <div id="details-cover" class="cover"></div>
+  <div class="text">
+    <h2 id="details-title"></h2>
+    <p id="details-categories" class="categories"></p>
+    <p id="details-lent" class="lent">Gerade verliehen</p>
+    <dl id="facts"></dl>
+    <p id="description"></p>
+    <p id="source"></p>
+  </div>
+</dialog>
+</body>
+</html>
